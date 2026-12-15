@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\TareaController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -21,5 +22,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [LoginController::class, 'destroy'])
         ->name('logout');
+
+    Route::get('/tareas', [TareaController::class, 'index'])
+        ->name('tareas.index');
 
 });
