@@ -24,7 +24,7 @@ class LibroController extends Controller
    {
 
     $datos = $request->validate([
-        'codigo' => ['required', 'string', 'unique:libros,codigo'],
+        'codigo' => ['required', 'string', 'max:255', 'unique:libros,codigo'],
         'titulo' => ['required', 'string', 'max:150'],
         'autor' => ['required', 'string', 'max:100'],
         'anio_publicacion' => [
@@ -42,7 +42,7 @@ class LibroController extends Controller
 
     $libro->save();
 
-    return redirect()->route('libros.index')->with('success', 'Libro creado exitosamente.');
+    return redirect()->route('libros.index')->with('exito', 'Libro creado exitosamente.');
    }
 
    public function edit(int $id)
@@ -56,7 +56,7 @@ class LibroController extends Controller
     $libro = Libro::findOrFail($id);
 
     $datos = $request->validate([
-        'codigo' => ['required', 'string', Rule::unique('libros')->ignore($libro->id)],
+        'codigo' => ['required', 'string', 'max:255', Rule::unique('libros')->ignore($libro)],
         'titulo' => ['required', 'string', 'max:150'],
         'autor' => ['required', 'string', 'max:100'],
         'anio_publicacion' => [
@@ -73,7 +73,7 @@ class LibroController extends Controller
 
     $libro->save();
 
-    return redirect()->route('libros.index')->with('success', 'Libro actualizado exitosamente.');
+    return redirect()->route('libros.index')->with('exito', 'Libro actualizado exitosamente.');
    }
 
    public function destroy(int $id)
@@ -81,6 +81,6 @@ class LibroController extends Controller
     $libro = Libro::findOrFail($id);
     $libro->delete();
 
-    return redirect()->route('libros.index')->with('success', 'Libro eliminado exitosamente.');
+    return redirect()->route('libros.index')->with('exito', 'Libro eliminado exitosamente.');
    }
 }
