@@ -24,10 +24,10 @@ class ProductoController extends Controller
     public function store(Request $request)
     {
         $datos = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'descripcion' => 'nullable|string',
-            'precio' => 'required|numeric|min:0',
-            'cantidad' => 'required|integer|min:0',
+            'codigo' => ['required', 'string', 'max:255', 'unique:productos,codigo'],
+            'nombre' => ['required', 'string', 'max:100'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:99999999.99'],
+            'existencias' => ['required', 'integer', 'min:0', 'max:2147483647'],
         ]);
 
         $producto = new Producto();
@@ -35,12 +35,10 @@ class ProductoController extends Controller
         $producto->nombre = $datos['nombre'];
         $producto->precio = $datos['precio'];
         $producto->existencias = $datos['existencias'];
-        $producto->cantidad = $datos['cantidad'];
-
         $producto->save();
 
         return redirect()->route('productos.index')
-            ->with('success', 'Producto creado exitosamente.');
+            ->with('exito', 'Producto creado exitosamente.');
     }
 
     public function edit(int $id)
@@ -56,21 +54,20 @@ class ProductoController extends Controller
         $producto = Producto::findOrFail($id);
 
         $datos = $request->validate([
-            'nombre' => 'required|string|max:255',
-            'descripcion' => 'nullable|string',
-            'precio' => 'required|numeric|min:0',
-            'cantidad' => 'required|integer|min:0',
+            'codigo' => ['required', 'string', 'max:255', Rule::unique('productos')->ignore($producto)],
+            'nombre' => ['required', 'string', 'max:100'],
+            'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0.01', 'max:99999999.99'],
+            'existencias' => ['required', 'integer', 'min:0', 'max:2147483647'],
         ]);
 
+        $producto->codigo = $datos['codigo'];
         $producto->nombre = $datos['nombre'];
-        $producto->descripcion = $datos['descripcion'];
         $producto->precio = $datos['precio'];
-        $producto->cantidad = $datos['cantidad'];
-
+        $producto->existencias = $datos['existencias'];
         $producto->save();
 
         return redirect()->route('productos.index')
-            ->with('success', 'Producto actualizado exitosamente.');
+            ->with('exito', 'Producto actualizado exitosamente.');
     }
 
     public function destroy(int $id)
@@ -79,6 +76,6 @@ class ProductoController extends Controller
         $producto->delete();
 
         return redirect()->route('productos.index')
-            ->with('success', 'Producto eliminado exitosamente.');
+            ->with('exito', 'Producto eliminado exitosamente.');
     }
 }
