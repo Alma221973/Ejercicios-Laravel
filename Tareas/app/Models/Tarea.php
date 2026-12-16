@@ -11,4 +11,10 @@ class Tarea extends Model
 
     protected $table = 'tareas';
 
+    protected function casts(): array
+    {
+        return [
+            'fecha_limite' => 'date',
+        ];
+    }
 }

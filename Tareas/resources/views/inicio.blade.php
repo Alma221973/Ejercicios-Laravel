@@ -4,6 +4,6 @@
 
 <h1>Control de tareas</h1>
 
-<p>Ingresaste correctamente al sistema de tareas.</p>
+<p><a href="{{ route('tareas.index') }}">Ver tareas</a></p>
 
 @endsection

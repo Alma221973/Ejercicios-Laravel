@@ -4,6 +4,8 @@
 
 <h1>Listado de tareas</h1>
 
+<p><a href="{{ route('tareas.create') }}">Crear tarea</a></p>
+
 <table>
     <thead>
         <tr>
@@ -15,7 +17,6 @@
             <th>Estado</th>
         </tr>
     </thead>
-
     <tbody>
         @forelse ($tareas as $tarea)
             <tr>

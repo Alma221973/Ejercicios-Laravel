@@ -28,10 +28,7 @@ class TareaController extends Controller
             'descripcion' => ['required', 'string', 'max:500'],
             'responsable' => ['required', 'string', 'max:100'],
             'fecha_limite' => ['required', 'date'],
-            'estado' => [
-                'required',
-                'in:pendiente,en proceso,completada'
-            ],
+            'estado' => ['required', 'in:pendiente,en proceso,completada'],
         ]);
 
         $tarea = new Tarea();
