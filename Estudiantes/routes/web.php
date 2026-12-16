@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\EstudianteController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -13,4 +14,6 @@ Route::post('/login', [LoginController::class, 'store'])
 Route::middleware('auth')->group(function () {
     Route::view('/inicio', 'inicio')->name('inicio');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/estudiantes', [EstudianteController::class, 'index'])->name('estudiantes.index');
 });

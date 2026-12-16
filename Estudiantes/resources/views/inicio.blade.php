@@ -4,6 +4,6 @@
 
 <h1>Registro de estudiantes</h1>
 
-<p>Ingresaste correctamente al sistema.</p>
+<p><a href="{{ route('estudiantes.index') }}">Ver estudiantes</a></p>
 
 @endsection
