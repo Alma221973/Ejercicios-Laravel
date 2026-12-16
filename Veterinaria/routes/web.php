@@ -20,4 +20,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
     Route::get('/mascotas/{id}/edit', [MascotaController::class, 'edit'])->name('mascotas.edit');
     Route::put('/mascotas/{id}', [MascotaController::class, 'update'])->name('mascotas.update');
+    Route::delete('/mascotas/{id}', [MascotaController::class, 'destroy'])->name('mascotas.destroy');
 });
