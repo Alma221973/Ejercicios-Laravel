@@ -20,4 +20,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/estudiantes', [EstudianteController::class, 'store'])->name('estudiantes.store');
     Route::get('/estudiantes/{id}/edit', [EstudianteController::class, 'edit'])->name('estudiantes.edit');
     Route::put('/estudiantes/{id}', [EstudianteController::class, 'update'])->name('estudiantes.update');
+    Route::delete('/estudiantes/{id}', [EstudianteController::class, 'destroy'])->name('estudiantes.destroy');
 });
