@@ -18,4 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
     Route::get('/mascotas/create', [MascotaController::class, 'create'])->name('mascotas.create');
     Route::post('/mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
+    Route::get('/mascotas/{id}/edit', [MascotaController::class, 'edit'])->name('mascotas.edit');
+    Route::put('/mascotas/{id}', [MascotaController::class, 'update'])->name('mascotas.update');
 });
